@@ -235,6 +235,7 @@ fn update_hud(mol: Res<Molecule>, mut hud: Single<&mut Text, With<Hud>>) {
         s += &format!("bond length: {:.4} bohr\n", (mol.atoms[0].pos - mol.atoms[1].pos).norm());
     }
     s += if mol.relaxing { "relaxing...\n" } else { "" };
-    s += "\n1-4 molecule | =/- add/remove H | Space relax | R reset | Left/Right nudge atom 0";
+    s += "\nREADME: github.com/andy-thomason/quantum-sim#readme\n";
+    s += "1-4 molecule | =/- add/remove H | Space relax | R reset | Left/Right nudge atom 0";
     hud.0 = s;
 }
