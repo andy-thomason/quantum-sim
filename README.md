@@ -163,6 +163,39 @@ Be aware of the limits:
   even.
 - It is a teaching tool, not a research code.
 
+## Is this genuinely quantum?
+
+Yes. It solves an approximate Schrödinger equation from first principles. There's
+no force field, no springs and no fitted bond lengths. The bond in H₂ exists
+because the calculation says the energy is lower that way.
+
+It does compute electron wavefunctions. For H₂ the occupied orbital comes out as
+
+$$\psi(\mathbf r) = \frac{\phi_A(\mathbf r) + \phi_B(\mathbf r)}{\sqrt{2(1+S)}}$$
+
+where φ_A and φ_B are the 1s-like functions on each atom and S is their overlap.
+The density |ψ|² contains a cross term, proportional to 2φ_Aφ_B, which piles
+charge up *between* the nuclei. That's interference of amplitudes, it's purely
+quantum, and it's what holds the molecule together.
+
+But there are qualifications:
+
+- **The wavefunction is approximate.** It's restricted to a single Slater
+  determinant built from one basis function per atom, so there's no electron
+  correlation.
+- **The nuclei are classical.** They're point charges that roll downhill, with no
+  zero-point vibration or tunnelling.
+- **It's time-independent.** It finds a stationary state for each geometry. The
+  relaxation animation is an optimiser running, and isn't how electrons or atoms
+  move in time.
+- **It's non-relativistic**, which hardly matters for H and He.
+- **It runs on a classical computer.** It's quantum mechanics, but not quantum
+  computing.
+- **You never see the wavefunction.** The spheres and lines are decoration. The
+  radii are made up, and a "bond" is drawn whenever two atoms are closer than
+  2.6 bohr. The energies and forces are the quantum part. The orbital
+  coefficients are computed inside `rhf()` but not displayed.
+
 ## Running it
 
 Native (needs Rust and a GPU driver):
